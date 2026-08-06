@@ -9,7 +9,7 @@ export default function Header() {
         {/* Logo */}
         <Link href="/" className="logo" aria-label="Tequorra home">
           <Image
-            src="/images/logo-black.png"
+            src="/images/logo-black-alt-bgremoved.png"
             alt="Tequorra"
             width={300}
             height={100}

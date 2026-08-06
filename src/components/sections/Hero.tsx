@@ -42,10 +42,10 @@ export default function Hero() {
           {/* Right column — floating logo mark */}
           <div className="hero-side">
             <Image
-              src="/images/logo-icon-black.png"
+              src="/images/logo-icon-black-bgremoved.png"
               alt="Tequorra mark"
-              width={150}
-              height={150}
+              width={250}
+              height={250}
               className="hero-mark"
               priority
             />

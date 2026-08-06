@@ -10,11 +10,11 @@ export default function Footer() {
           <div>
             <div className="footer-brand">
               <Image
-                src="/images/logo-icon-white.png"
+                src="/images/logo-icon-white-bgremoved.png"
                 alt="Tequorra"
-                width={24}
-                height={24}
-                style={{ height: '24px', width: 'auto' }}
+                width={200}
+                height={200}
+                style={{ height: '120px', width: 'auto' }}
               />
             </div>
             <p className="footer-tag">{footer.tagline}</p>

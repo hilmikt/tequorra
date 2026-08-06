@@ -9,7 +9,7 @@ export default function About() {
           {/* Visual — black square with centered white logo */}
           <div className="about-visual" aria-label="Tequorra logo on dark background">
             <Image
-              src="/images/logo-icon-white.png"
+              src="/images/logo-icon-white-bgremoved.png"
               alt="Tequorra"
               width={200}
               height={200}
