@@ -381,6 +381,7 @@ section {
 
 .about-visual img {
   width: 46%;
+  height: auto;
 }
 
 .about-visual::before {
