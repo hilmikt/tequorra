@@ -2,7 +2,7 @@ import { why } from '@/data/content';
 
 export default function WhyTequorra() {
   return (
-    <section className="why">
+    <section className="why" id="why">
       <div className="wrap">
         <div className="section-head">
           <div className="eyebrow">

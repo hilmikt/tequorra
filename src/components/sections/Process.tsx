@@ -2,7 +2,7 @@ import { process } from '@/data/content';
 
 export default function Process() {
   return (
-    <section className="process">
+    <section className="process" id="process">
       <div className="wrap">
         <div className="section-head">
           <div className="eyebrow">
