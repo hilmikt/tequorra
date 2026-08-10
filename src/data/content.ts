@@ -1,5 +1,5 @@
 // ─── Tequorra Site Content ───────────────────────────────────────────────────
-// All site copy lives here — decoupled from components for easy updates.
+// All site copy lives here - decoupled from components for easy updates.
 
 export const nav = {
   links: [
@@ -22,9 +22,9 @@ export const hero = {
 
 export const about = {
   eyebrow: 'Who We Are',
-  headline: 'We are Tequorra — your digital growth partner.',
+  headline: 'We are Tequorra - your digital growth partner.',
   body: [
-    'We believe every business deserves a powerful digital presence. Tequorra was built to bridge the gap between ambitious goals and real digital results — combining strategic thinking, creative design, and data-driven execution.',
+    'We believe every business deserves a powerful digital presence. Tequorra was built to bridge the gap between ambitious goals and real digital results, combining strategic thinking, creative design, and data-driven execution.',
     'From startups finding their footing to established brands scaling new heights, we bring the same relentless commitment to every project we take on.',
   ],
   cta: { label: 'Our Story', href: '#about' },
@@ -39,7 +39,7 @@ export const projects = {
       id: 'growth-company',
       title: 'The Growth Company',
       url: 'thegrowthco.in',
-      description: 'The landing page for The Growth Company — a focused digital entry point showcasing marketing, sales pipelines, and operations.',
+      description: 'The landing page for The Growth Company, a focused digital entry point showcasing marketing, sales pipelines, and operations.',
       tags: ['Landing page', 'Portfolio'],
       link: 'https://thegrowthco.in',
       image: '/images/projects/project-1.png',
@@ -118,7 +118,7 @@ export const why = {
   items: [
     {
       title: 'Results-Driven',
-      body: 'Every strategy we build is anchored in measurable outcomes. No vanity metrics — only growth that matters.',
+      body: 'Every strategy we build is anchored in measurable outcomes. No vanity metrics, only growth that matters.',
     },
     {
       title: 'Transparent',
@@ -126,7 +126,7 @@ export const why = {
     },
     {
       title: 'Collaborative',
-      body: 'We work as an extension of your team — deeply invested in your goals and fully aligned with your vision.',
+      body: 'We work as an extension of your team, deeply invested in your goals and fully aligned with your vision.',
     },
     {
       title: 'Adaptive',
@@ -149,7 +149,7 @@ export const process = {
     { index: '03', title: 'Execute', body: 'Our team brings the strategy to life with precision, craft, and relentless attention to detail.' },
     { index: '04', title: 'Optimize', body: 'We continuously measure, learn, and refine to make sure results keep improving over time.' },
   ],
-  note: 'Every engagement is tailored — no copy-paste strategies, no off-the-shelf solutions.',
+  note: 'Every engagement is tailored, no copy-paste strategies, no off-the-shelf solutions.',
 };
 
 export const cta = {

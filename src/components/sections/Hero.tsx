@@ -39,7 +39,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right column — floating logo mark */}
+          {/* Right column - floating logo mark */}
           <div className="hero-side">
             <Image
               src="/images/logo-icon-black-bgremoved.png"

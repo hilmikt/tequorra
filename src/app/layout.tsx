@@ -17,7 +17,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Tequorra — Helping Businesses Achieve Digital Success',
+  title: 'Tequorra - Helping Businesses Achieve Digital Success',
   description:
     'Tequorra is a results-driven digital agency that partners with ambitious businesses to craft strategies that generate real, measurable growth through brand, web, marketing, SEO, and analytics.',
   keywords: [
@@ -31,18 +31,18 @@ export const metadata: Metadata = {
     'Tequorra',
   ],
   openGraph: {
-    title: 'Tequorra — Helping Businesses Achieve Digital Success',
+    title: 'Tequorra - Helping Businesses Achieve Digital Success',
     description:
-      'Results-driven digital agency. Strategy, design, and growth — all under one roof.',
+      'Results-driven digital agency. Strategy, design, and growth - all under one roof.',
     type: 'website',
     locale: 'en_US',
     siteName: 'Tequorra',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tequorra — Helping Businesses Achieve Digital Success',
+    title: 'Tequorra - Helping Businesses Achieve Digital Success',
     description:
-      'Results-driven digital agency. Strategy, design, and growth — all under one roof.',
+      'Results-driven digital agency. Strategy, design, and growth - all under one roof.',
   },
   robots: {
     index: true,

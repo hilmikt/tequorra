@@ -6,7 +6,7 @@ export default function About() {
     <section className="about" id="about">
       <div className="wrap">
         <div className="about-grid">
-          {/* Visual — black square with centered white logo */}
+          {/* Visual - black square with centered white logo */}
           <div className="about-visual" aria-label="Tequorra logo on dark background">
             <Image
               src="/images/logo-icon-white-bgremoved.png"
