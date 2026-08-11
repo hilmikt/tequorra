@@ -108,6 +108,7 @@ export const services = {
     { num: '03', name: 'Digital Marketing' },
     { num: '04', name: 'SEO & Content Strategy' },
     { num: '05', name: 'Analytics & Reporting' },
+    { num: '06', name: 'Founder Personal Branding' },
   ],
 };
 
