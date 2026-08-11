@@ -153,10 +153,10 @@ export const process = {
 };
 
 export const cta = {
+  eyebrow: 'Schedule a Session',
   headline: 'Ready to grow your business digitally?',
-  body: "Let's build something remarkable together. Tell us about your goals and we'll show you exactly how we can help.",
-  primaryCta: { label: 'Start Your Project', href: '#contact' },
-  secondaryCta: { label: 'Schedule a Call', href: '#contact' },
+  body: "Schedule a discovery call with our team. Tell us about your goals, and we'll map out a clear, actionable growth roadmap together.",
+  calendlyUrl: 'https://calendly.com/muhammedhilmi46/30-minutes-discovery-call',
 };
 
 export const footer = {

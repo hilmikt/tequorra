@@ -1,3 +1,5 @@
+'use client';
+
 import { cta } from '@/data/content';
 
 export default function CTA() {
@@ -7,25 +9,25 @@ export default function CTA() {
       <div className="cta-tri" aria-hidden="true" />
 
       <div className="wrap">
-        <h2>{cta.headline}</h2>
-        <p>{cta.body}</p>
-
-        <div className="cta-actions">
-          <a
-            href={cta.primaryCta.href}
-            className="btn btn-solid btn-light"
-            id="cta-primary-btn"
-          >
-            {cta.primaryCta.label}
+        <div className="cta-header">
+          <div className="eyebrow eyebrow-center">
             <span className="tri" aria-hidden="true" />
-          </a>
-          <a
-            href={cta.secondaryCta.href}
-            className="btn btn-ghost btn-light"
-            id="cta-secondary-btn"
-          >
-            {cta.secondaryCta.label}
-          </a>
+            {cta.eyebrow}
+          </div>
+          <h2>{cta.headline}</h2>
+          <p>{cta.body}</p>
+        </div>
+
+        {/* Embedded Calendly Frame Container */}
+        <div className="calendly-frame-wrap">
+          <iframe
+            src={`${cta.calendlyUrl}?embed_domain=${typeof window !== 'undefined' ? window.location.hostname : 'localhost'}&hide_landing_page_details=0&hide_gdpr_banner=1`}
+            width="100%"
+            height="720"
+            frameBorder="0"
+            title="Schedule a Discovery Call with Tequorra"
+            className="calendly-iframe"
+          />
         </div>
       </div>
     </section>

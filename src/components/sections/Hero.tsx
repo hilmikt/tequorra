@@ -3,7 +3,7 @@ import { hero } from '@/data/content';
 
 export default function Hero() {
   return (
-    <section className="hero" id="work">
+    <section className="hero" id="hero">
       {/* Decorative triangle */}
       <div className="hero-tri" aria-hidden="true" />
 
