@@ -1,0 +1,72 @@
+.figure {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  width: 100%;
+  max-width: 34rem;
+}
+
+.mark {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.piece {
+  fill: var(--ink);
+  outline-offset: 0;
+  transition: fill var(--fast) var(--ease);
+}
+
+.piece:hover,
+.piece:focus-visible {
+  fill: var(--white);
+}
+
+.piece:focus-visible {
+  outline: none;
+}
+
+.piece:focus-visible path {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.captions {
+  display: grid;
+  min-height: 3em;
+  font-weight: 600;
+  font-stretch: 108%;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.caption {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity var(--fast) var(--ease);
+}
+
+.figure:not(:has(.piece:is(:hover, :focus-visible))) [data-caption='0'],
+.figure:has([data-piece='1']:is(:hover, :focus-visible)) [data-caption='1'],
+.figure:has([data-piece='2']:is(:hover, :focus-visible)) [data-caption='2'],
+.figure:has([data-piece='3']:is(:hover, :focus-visible)) [data-caption='3'],
+.figure:has([data-piece='4']:is(:hover, :focus-visible)) [data-caption='4'],
+.figure:has([data-piece='5']:is(:hover, :focus-visible)) [data-caption='5'],
+.figure:has([data-piece='6']:is(:hover, :focus-visible)) [data-caption='6'],
+.figure:has([data-piece='7']:is(:hover, :focus-visible)) [data-caption='7'] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piece {
+    animation: assemble 900ms var(--ease) backwards;
+    animation-delay: calc(120ms + var(--i) * 80ms);
+  }
+}
+
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}

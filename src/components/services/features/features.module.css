@@ -1,0 +1,475 @@
+/* Shared frame for the one section that is unique to each service page. */
+.intro {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 52rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.caption {
+  margin-top: 2rem;
+  max-width: 44em;
+  font-size: 0.9375rem;
+  color: var(--text-soft);
+}
+
+/* ---------- 01 Brand specimen ---------- */
+
+.specimen {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel {
+  display: grid;
+  align-content: space-between;
+  gap: 2rem;
+  min-height: 16rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--paper);
+}
+
+.panel h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.25rem;
+}
+
+.panel p {
+  max-width: 28em;
+}
+
+.panelMark {
+  --text-soft: #2f2a17;
+  background: var(--marigold);
+}
+
+.panelMark svg {
+  width: min(100%, 20rem);
+}
+
+.letters {
+  font-size: clamp(5rem, 12vw, 10rem);
+  font-weight: 640;
+  font-stretch: 120%;
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+}
+
+.letters span {
+  margin-left: 0.3em;
+  font-stretch: 100%;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: 3fr 2fr 1fr;
+  min-height: 9rem;
+}
+
+.swatches span {
+  display: flex;
+  align-items: flex-end;
+  padding: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 560;
+}
+
+.shape {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--ink);
+}
+
+.shape i:first-child {
+  width: 9rem;
+  height: 5.5rem;
+  border-radius: 0 0 0 5.5rem;
+  background: currentColor;
+}
+
+.shape i:last-child {
+  width: 4rem;
+  height: 3.55rem;
+  background: var(--marigold);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+@media (min-width: 64rem) {
+  .specimen {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .panel:nth-child(1) {
+    grid-column: span 5;
+    grid-row: span 2;
+  }
+
+  .panel:nth-child(2) {
+    grid-column: span 7;
+  }
+
+  .panel:nth-child(3) {
+    grid-column: span 4;
+  }
+
+  .panel:nth-child(4) {
+    grid-column: span 3;
+  }
+}
+
+/* ---------- 02 Website types ---------- */
+
+.types {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border-block: 1px solid var(--line);
+}
+
+.type {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 2rem 0;
+  background: var(--white);
+}
+
+.type dl {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.type dt {
+  font-weight: 600;
+}
+
+.type dd {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+@media (min-width: 48rem) {
+  .types {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .type {
+    padding: 2.5rem clamp(1.5rem, 4vw, 4rem) 2.75rem 0;
+  }
+
+  .type:nth-child(even) {
+    padding-left: clamp(1.5rem, 4vw, 4rem);
+    padding-right: 0;
+  }
+}
+
+/* ---------- 03 Search journey ---------- */
+
+.searches {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.search {
+  display: grid;
+  gap: 1rem;
+}
+
+.query {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  padding-bottom: 0.35em;
+  border-bottom: 3px solid currentColor;
+  font-size: clamp(1.5rem, 0.95rem + 2.5vw, 3.25rem);
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.query::before {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.44em;
+  background: var(--marigold);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: translateY(-0.12em) rotate(-90deg);
+}
+
+.answer {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 46rem;
+}
+
+.answer strong {
+  font-weight: 600;
+}
+
+@media (min-width: 64rem) {
+  .search:nth-child(2) {
+    margin-left: 8.33%;
+  }
+
+  .search:nth-child(3) {
+    margin-left: 16.66%;
+  }
+
+  .search:nth-child(4) {
+    margin-left: 25%;
+  }
+}
+
+/* ---------- 04 Content month ---------- */
+
+.month {
+  display: grid;
+  gap: 2rem;
+}
+
+.week {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.week h3 {
+  font-size: 1.125rem;
+}
+
+.posts {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.post {
+  display: grid;
+  align-content: space-between;
+  gap: 1rem;
+  padding: 1.125rem 1.25rem 1.25rem;
+  background: var(--paper);
+  line-height: 1.3;
+}
+
+.post span {
+  font-size: 0.9375rem;
+  color: var(--text-soft);
+}
+
+.post strong {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.post[data-format='Reel'] {
+  --text-soft: var(--text-on-ink-soft);
+  background: var(--ink);
+  color: var(--text-on-ink);
+}
+
+.post[data-format='Photo'] {
+  --text-soft: #2f2a17;
+  background: var(--marigold);
+}
+
+@media (min-width: 48rem) {
+  .posts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .post {
+    min-height: 8.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .month {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .posts {
+    grid-template-columns: 1fr;
+  }
+
+  .post {
+    min-height: 10rem;
+  }
+}
+
+/* ---------- 05 Enquiry path ---------- */
+
+.path {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.step {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--paper);
+}
+
+.step:last-child {
+  --text-soft: #2f2a17;
+  background: var(--marigold);
+  border-bottom-left-radius: 4.5rem;
+  padding-bottom: 2.25rem;
+}
+
+.step:last-child > :last-child {
+  padding-left: 2rem;
+}
+
+.step p strong {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (min-width: 64rem) {
+  .step {
+    grid-template-columns: minmax(9rem, 2.2fr) 4fr 4fr;
+    gap: 2rem;
+    align-items: baseline;
+    padding: 1.75rem 2rem;
+    margin-left: calc(var(--n) * 4.5%);
+  }
+
+  .step:last-child > * {
+    padding-left: 2.5rem;
+  }
+
+  .step:last-child > :last-child {
+    padding-left: 0;
+  }
+}
+
+/* ---------- 06 After hours ---------- */
+
+.lanes {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.laneHeads {
+  display: none;
+}
+
+.event {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 1.125rem 1.25rem 1.25rem;
+  line-height: 1.45;
+}
+
+.event time,
+.event .when {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.event[data-lane='Customer'] {
+  background: var(--paper);
+}
+
+.event[data-lane='Automatic'] {
+  background: var(--marigold);
+  margin-left: 1.25rem;
+}
+
+.event[data-lane='Your team'] {
+  background: var(--ink);
+  color: var(--text-on-ink);
+  margin-left: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .laneHeads {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+
+  .lanes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .event[data-lane] {
+    margin-left: 0;
+    grid-column: 1;
+  }
+
+  .event[data-lane='Automatic'] {
+    grid-column: 2;
+  }
+
+  .event[data-lane='Your team'] {
+    grid-column: 3;
+    grid-row: 3;
+  }
+
+  .event[data-last] {
+    grid-row: 4;
+  }
+
+  .lane {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ---------- 07 One conversation ---------- */
+
+.conversation {
+  display: grid;
+}
+
+.source {
+  display: grid;
+  align-content: end;
+  gap: 1rem;
+  min-height: 18rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--marigold);
+  border-top-left-radius: clamp(5rem, 14vw, 12rem);
+}
+
+.uses {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+}
+
+.use {
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+  padding: 1.5rem clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--paper);
+}
+
+.use h3 {
+  font-size: 1.25rem;
+}
+
+@media (min-width: 64rem) {
+  .conversation {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .use:nth-child(1) {
+    padding-right: 30%;
+  }
+}

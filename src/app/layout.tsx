@@ -1,63 +1,46 @@
-import type { Metadata } from 'next';
-import { Space_Grotesk, Inter } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Archivo } from 'next/font/google';
+import Footer from '@/components/layout/Footer';
+import Header from '@/components/layout/Header';
+import { navServices } from '@/components/layout/nav';
+import JsonLd from '@/components/ui/JsonLd';
+import { pageMetadata, siteJsonLd } from '@/lib/seo';
+import { site } from '@/lib/site';
 import './globals.css';
 
-const spaceGrotesk = Space_Grotesk({
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-body',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
 export const metadata: Metadata = {
-  title: 'Tequorra - Helping Businesses Achieve Digital Success',
-  description:
-    'Tequorra is a results-driven digital agency that partners with ambitious businesses to craft strategies that generate real, measurable growth through brand, web, marketing, SEO, and analytics.',
-  keywords: [
-    'digital agency',
-    'digital marketing',
-    'brand strategy',
-    'web design',
-    'SEO',
-    'content strategy',
-    'analytics',
-    'Tequorra',
-  ],
-  openGraph: {
-    title: 'Tequorra - Helping Businesses Achieve Digital Success',
-    description:
-      'Results-driven digital agency. Strategy, design, and growth - all under one roof.',
-    type: 'website',
-    locale: 'en_US',
-    siteName: 'Tequorra',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Tequorra - Helping Businesses Achieve Digital Success',
-    description:
-      'Results-driven digital agency. Strategy, design, and growth - all under one roof.',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  ...pageMetadata({
+    title: 'Tequorra | Digital Solutions Company for Growing Businesses',
+    description: site.description,
+    path: '/',
+  }),
+  metadataBase: new URL(site.url),
+  applicationName: site.name,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: '#f2f4f0',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <Header services={navServices} />
+        <main id="main">{children}</main>
+        <Footer />
+        <JsonLd data={siteJsonLd()} />
+      </body>
     </html>
   );
 }

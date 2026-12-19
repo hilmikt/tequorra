@@ -1,0 +1,161 @@
+.root {
+  margin-left: auto;
+}
+
+@media (min-width: 64rem) {
+  .root {
+    display: none;
+  }
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.25rem 0 0.75rem;
+  margin-right: -0.25rem;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  font-stretch: 106%;
+  cursor: pointer;
+}
+
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--gutter) 2rem;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog::backdrop {
+  background: var(--ink);
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+  background: var(--ink);
+}
+
+.logo svg {
+  width: 7.75rem;
+  height: auto;
+}
+
+.links {
+  display: grid;
+  gap: 0.25rem;
+  padding-top: 1rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  font-size: 2rem;
+  font-weight: 640;
+  font-stretch: 114%;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.link[aria-current],
+.service[aria-current] {
+  color: var(--marigold);
+}
+
+.services {
+  display: grid;
+  padding-block: 0.25rem 1rem;
+}
+
+.service {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 2.875rem;
+  color: var(--text-soft);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.glyph {
+  width: 1.25rem;
+  color: var(--marigold);
+}
+
+.glyph svg {
+  width: 100%;
+  height: 1.125rem;
+}
+
+.bottom {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: menu-in var(--medium) var(--ease);
+  }
+
+  .dialog[open] .links > li {
+    animation: item-in 480ms var(--ease) backwards;
+  }
+
+  .dialog[open] .links > li:nth-child(2) {
+    animation-delay: 50ms;
+  }
+
+  .dialog[open] .links > li:nth-child(3) {
+    animation-delay: 100ms;
+  }
+
+  .dialog[open] .links > li:nth-child(4) {
+    animation-delay: 150ms;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+/* The page behind must not scroll while the menu is open. */
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}

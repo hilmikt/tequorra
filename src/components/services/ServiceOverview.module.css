@@ -1,0 +1,47 @@
+.layout {
+  display: grid;
+  gap: 3rem;
+}
+
+.main {
+  display: grid;
+  align-content: start;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.signals {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  padding: 1.75rem 1.5rem 2rem;
+  background: var(--paper);
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  line-height: 1.45;
+}
+
+.list :global(.wedge) {
+  margin-top: 0.48em;
+  color: var(--marigold-deep);
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 7fr 4.4fr;
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: end;
+  }
+
+  .signals {
+    padding: 2.25rem 2.25rem 2.5rem;
+  }
+}

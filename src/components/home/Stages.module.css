@@ -1,0 +1,84 @@
+.intro {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 56rem;
+}
+
+.stages {
+  display: grid;
+  gap: 2.75rem;
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.5rem;
+}
+
+.mark {
+  width: 100%;
+}
+
+.text {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.handover {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.handover :global(.wedge) {
+  color: var(--marigold-deep);
+}
+
+.links {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  color: var(--text-soft);
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.links a:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 64rem) {
+  .stages {
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, auto);
+    column-gap: clamp(1.5rem, 2.4vw, 2.5rem);
+    row-gap: 1rem;
+  }
+
+  /* Subgrid keeps names, text, handovers and links level across the five columns. */
+  .stage {
+    grid-row: span 5;
+    grid-template-columns: 1fr;
+    grid-template-rows: subgrid;
+    gap: inherit;
+  }
+
+  .text {
+    display: contents;
+  }
+
+  .mark {
+    max-width: 9.5rem;
+    margin-bottom: 1rem;
+  }
+}

@@ -1,0 +1,59 @@
+.grid {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.intro {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  /*
+   * Two offset columns of unequal width that swap sides row by row.
+   * The heading takes the first narrow cell, so seven items fill the grid.
+   */
+  .grid {
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    row-gap: clamp(4rem, 6.5vw, 6rem);
+    align-items: start;
+  }
+
+  .intro {
+    grid-column: 1 / span 5;
+    padding-top: 1rem;
+  }
+
+  .item:nth-child(2) {
+    grid-column: 6 / -1;
+    --ground-ratio: 7 / 5;
+  }
+
+  .item:nth-child(3) {
+    grid-column: 1 / span 7;
+  }
+
+  .item:nth-child(4) {
+    grid-column: 8 / -1;
+    margin-top: 24%;
+    --ground-ratio: 5 / 4;
+  }
+
+  .item:nth-child(5) {
+    grid-column: 1 / span 5;
+    --ground-ratio: 5 / 4;
+  }
+
+  .item:nth-child(6) {
+    grid-column: 6 / -1;
+    margin-top: 18%;
+  }
+
+  .item:nth-child(7) {
+    grid-column: 3 / span 8;
+    --ground-ratio: 16 / 9;
+  }
+}

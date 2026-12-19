@@ -1,27 +1,26 @@
-import Header from '@/components/layout/Header';
-import Footer from '@/components/layout/Footer';
-import Hero from '@/components/sections/Hero';
-import About from '@/components/sections/About';
-import Projects from '@/components/sections/Projects';
-import Services from '@/components/sections/Services';
-import WhyTequorra from '@/components/sections/WhyTequorra';
-import Process from '@/components/sections/Process';
-import CTA from '@/components/sections/CTA';
+import Audiences from '@/components/home/Audiences';
+import Hero from '@/components/home/Hero';
+import Process from '@/components/home/Process';
+import SelectedWork from '@/components/home/SelectedWork';
+import ServicesIndex from '@/components/home/ServicesIndex';
+import Stages from '@/components/home/Stages';
+import Why from '@/components/home/Why';
+import ClosingCta from '@/components/layout/ClosingCta';
 
 export default function HomePage() {
   return (
     <>
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Projects />
-        <Services />
-        <WhyTequorra />
-        <Process />
-        <CTA />
-      </main>
-      <Footer />
+      <Hero />
+      <Stages />
+      <SelectedWork />
+      <ServicesIndex />
+      <Why />
+      <Process />
+      <Audiences />
+      <ClosingCta
+        heading="What should your digital presence be doing for you?"
+        body="Tell us where the business is today and what you want to change. We will suggest a sensible place to start, even if it is a small one."
+      />
     </>
   );
 }

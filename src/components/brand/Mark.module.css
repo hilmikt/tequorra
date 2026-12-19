@@ -1,0 +1,31 @@
+.mark {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.piece {
+  fill: currentColor;
+  transition:
+    fill var(--fast) var(--ease),
+    fill-opacity var(--fast) var(--ease);
+}
+
+.piece[data-lit='false'] {
+  fill-opacity: 0.14;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .assemble .piece {
+    animation: assemble 900ms var(--ease) backwards;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+}
+
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}

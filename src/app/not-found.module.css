@@ -1,0 +1,26 @@
+.layout {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.copy {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.mark {
+  width: min(70%, 18rem);
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 7fr 4fr;
+    min-height: calc(100dvh - var(--header) - 4rem);
+  }
+
+  .mark {
+    width: 100%;
+  }
+}

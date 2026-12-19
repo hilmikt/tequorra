@@ -1,0 +1,71 @@
+.layout {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+}
+
+.link {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--white);
+  text-decoration: none;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.glyph svg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.text {
+  display: grid;
+  gap: 0.5rem;
+  line-height: 1.5;
+}
+
+.name {
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  font-weight: 640;
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.name :global(.wedge) {
+  margin-left: 0.5em;
+  width: 0.5em;
+  height: 0.44em;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    --text-soft: var(--ink);
+    background: var(--marigold);
+  }
+}
+
+@media (min-width: 40rem) {
+  .link {
+    grid-template-columns: 4.5rem 1fr;
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  .glyph svg {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 4fr 8fr;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+}

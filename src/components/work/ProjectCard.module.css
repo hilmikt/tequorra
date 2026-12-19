@@ -1,0 +1,78 @@
+.card {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.ground {
+  display: grid;
+  place-items: center;
+  aspect-ratio: var(--ground-ratio, 3 / 2);
+  padding: clamp(1rem, 5%, 3rem);
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  transition: transform 700ms var(--ease);
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  max-width: 34rem;
+}
+
+.type {
+  font-weight: 560;
+}
+
+/* The whole card is the target, while the link text stays the project name. */
+.link {
+  text-decoration: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 3px solid var(--focus, var(--ink));
+  outline-offset: 6px;
+}
+
+.domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-top: 0.35rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .card:hover .image {
+    transform: scale(1.035);
+  }
+
+  .card:hover .domain {
+    text-decoration-color: currentColor;
+  }
+
+  .card:hover :global(.wedge-right) {
+    transform: translateX(0.25em) rotate(-90deg);
+  }
+}

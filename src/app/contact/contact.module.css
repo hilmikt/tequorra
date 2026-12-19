@@ -1,0 +1,75 @@
+.layout {
+  display: grid;
+  gap: 3rem;
+  padding-top: 1.5rem;
+  padding-bottom: var(--section);
+}
+
+.copy {
+  display: grid;
+  align-content: start;
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.title {
+  font-size: clamp(2.5rem, 1.35rem + 3.3vw, 4.5rem);
+}
+
+.routes {
+  display: grid;
+  gap: 2rem;
+}
+
+.route {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+/* On small screens the form follows the introduction, with the alternatives below it. */
+@media (max-width: 63.99rem) {
+  .copy {
+    display: contents;
+  }
+
+  .copy > * {
+    margin-bottom: -1.5rem;
+  }
+
+  .copy > .routes {
+    order: 2;
+    margin-bottom: 0;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .form {
+    order: 1;
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .routes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: 5fr 6.5fr;
+    gap: clamp(3rem, 7vw, 7.5rem);
+  }
+
+  .routes {
+    margin-top: 2.5rem;
+  }
+
+  .title {
+    margin-top: 1.5rem;
+  }
+
+  .form {
+    padding-top: 4.75rem;
+  }
+}

@@ -1,0 +1,41 @@
+.layout {
+  display: grid;
+  gap: 2rem;
+}
+
+/* Set as one running statement, with the wedge as the separator. */
+.list {
+  font-size: clamp(1.75rem, 1rem + 3.2vw, 4rem);
+  font-weight: 640;
+  font-stretch: 116%;
+  letter-spacing: -0.038em;
+  line-height: 1.14;
+  text-wrap: pretty;
+}
+
+.list li {
+  display: inline;
+}
+
+.list li:not(:last-child)::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.44em;
+  margin-inline: 0.36em;
+  background: var(--marigold);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.note {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 64rem) {
+  .note {
+    margin-left: 41.66%;
+  }
+}

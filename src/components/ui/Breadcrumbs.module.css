@@ -1,0 +1,39 @@
+.nav {
+  font-size: 0.9375rem;
+  color: var(--text-soft);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.65rem;
+}
+
+.list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2rem;
+}
+
+.list li + li::before {
+  content: '';
+  width: 0.45rem;
+  height: 0.4rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: rotate(-90deg);
+}
+
+.list a {
+  text-decoration: none;
+}
+
+.list a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.list [aria-current] {
+  color: var(--text);
+}

@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tequorra
 
-## Getting Started
+The Tequorra website. Built with Next.js (App Router), React, TypeScript and CSS Modules.
 
-First, run the development server:
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+None are required to run or build the site. Set them in the hosting provider, or in `.env.local` for local work. Never commit them.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public address of the site, for example `https://tequorra.com`. Used for canonical URLs, the sitemap and social images. Without it, the Vercel production domain is used. |
+| `RESEND_API_KEY` | API key from [Resend](https://resend.com). Lets the contact form send email directly. |
+| `ENQUIRY_FROM_EMAIL` | Sender address on a domain verified in Resend, for example `Tequorra website <website@tequorra.com>`. |
+| `ENQUIRY_TO_EMAIL` | Optional. Where enquiries are delivered. Defaults to the address in `src/lib/site.ts`. |
 
-## Learn More
+Pages are prerendered, so redeploy after changing any of these.
 
-To learn more about Next.js, take a look at the following resources:
+## Contact form
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The form has two modes, chosen at build time:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Direct sending**, when `RESEND_API_KEY` and `ENQUIRY_FROM_EMAIL` are both set. Visitors see a confirmation only after Resend accepts the message.
+- **Email app**, when they are not. The form checks the details and opens a ready-written message in the visitor's own email app. It tells them that nothing has been sent yet.
 
-## Deploy on Vercel
+There is a hidden spam trap but no rate limit. Add one at the hosting firewall if the form attracts abuse.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Where things live
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Path | Contents |
+| --- | --- |
+| `src/lib/site.ts` | Contact details, links and navigation |
+| `src/data/services.ts` | The seven service categories and all their copy |
+| `src/data/projects.ts` | Portfolio projects |
+| `src/data/home.ts` | Home page stages, principles, process and audiences |
+| `src/lib/seo.ts` | Metadata and structured data |
+| `src/components/brand/geometry.ts` | The logo mark and its seven pieces |
+| `src/app/globals.css` | Colours, type scale and shared classes |
+| `public/og` | Social share images, 1200 x 630 |
+
+### Adding a project
+
+Put a screenshot in `public/images/projects`, then add an entry to `src/data/projects.ts`. It appears on the work page and the home page.
+
+### The design in brief
+
+The logo mark divides into seven pieces, one for each service category. Those pieces are the symbols, the hero artwork and the diagrams. Type is Archivo, wide for headings. Colour is ink, paper and one marigold accent, which is used as a fill and never for text on a light background.

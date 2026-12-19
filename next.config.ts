@@ -1,9 +1,9 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   images: {
-    // All images are served locally from /public
-    unoptimized: false,
+    formats: ['image/avif', 'image/webp'],
   },
 };
 

@@ -1,0 +1,12 @@
+.header {
+  display: grid;
+  justify-items: start;
+  gap: clamp(1.25rem, 2vw, 1.875rem);
+  padding-top: 1.5rem;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.title {
+  max-width: 14em;
+  margin-top: clamp(1rem, 4vw, 3.5rem);
+}

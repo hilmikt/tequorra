@@ -1,0 +1,205 @@
+.form {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.pair {
+  display: grid;
+  gap: 1.75rem;
+}
+
+@media (min-width: 40rem) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.field,
+.fieldset {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.fieldset {
+  border: 0;
+  padding: 0;
+}
+
+.label {
+  padding: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--text-soft);
+}
+
+.hint {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+.input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #7d8478;
+  border-radius: 0;
+  background: var(--white);
+  transition: border-color var(--fast) var(--ease);
+}
+
+textarea.input {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.input:hover {
+  border-color: var(--ink);
+}
+
+.input:focus-visible {
+  border-color: var(--ink);
+  outline: 3px solid var(--marigold);
+  outline-offset: 0;
+}
+
+.input[aria-invalid] {
+  border-color: var(--error);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.option {
+  position: relative;
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.option span {
+  display: flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid #7d8478;
+  background: var(--white);
+  font-size: 1rem;
+  line-height: 1.25;
+  transition:
+    background-color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+
+/* A chosen option turns its wedge as well as its colour, so it never relies on colour alone. */
+.option span::before {
+  content: '';
+  flex: none;
+  width: 0.62rem;
+  height: 0.55rem;
+  margin-right: 0.65rem;
+  background: #b5bbb0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition:
+    transform var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.option input:hover + span {
+  border-color: var(--ink);
+}
+
+.option input:checked + span {
+  border-color: var(--ink);
+  background: var(--marigold);
+}
+
+.option input:checked + span::before {
+  background: var(--ink);
+  transform: rotate(-90deg);
+}
+
+.option input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.error {
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.4;
+  color: var(--error);
+}
+
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+.submit .hint {
+  flex: 1 1 16rem;
+  max-width: 26rem;
+}
+
+.notice {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.75rem;
+  background: var(--marigold);
+}
+
+.notice:focus-visible,
+.outcome:focus-visible {
+  outline: none;
+}
+
+.noticeActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+}
+
+.copy {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.outcome {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  padding: clamp(1.75rem, 5vw, 4rem);
+  background: var(--marigold);
+  border-bottom-left-radius: clamp(4rem, 12vw, 9rem);
+  overflow-wrap: anywhere;
+}

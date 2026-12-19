@@ -1,0 +1,121 @@
+.catalogue {
+  padding-block: clamp(1rem, 3vw, 2.5rem);
+}
+
+.row {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.glyph svg {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.main {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 0.875rem;
+}
+
+.number {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+}
+
+.name {
+  font-size: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  font-stretch: 116%;
+  letter-spacing: -0.036em;
+  line-height: 1.04;
+}
+
+.name a {
+  text-decoration: none;
+}
+
+.name a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--marigold);
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.14em;
+}
+
+.offerings a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  line-height: 1.3;
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.offerings a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 64rem) {
+  .row {
+    grid-template-columns: 2.4fr 6fr 3.6fr;
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .glyph svg {
+    width: min(100%, 9.5rem);
+    height: 9rem;
+  }
+
+  .offerings {
+    padding-top: 2.25rem;
+  }
+}
+
+.starts {
+  display: grid;
+  gap: 1rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.start {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: var(--white);
+}
+
+.start:first-child {
+  --focus: var(--marigold);
+  background: var(--ink);
+  color: var(--text-on-ink);
+}
+
+.situation {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  font-stretch: 114%;
+  letter-spacing: -0.032em;
+  line-height: 1.08;
+}
+
+@media (min-width: 48rem) {
+  .starts {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .start {
+    grid-column: span 5;
+  }
+
+  .start:first-child,
+  .start:last-child {
+    grid-column: span 7;
+  }
+}
