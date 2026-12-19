@@ -16,7 +16,7 @@ export const site = {
   positioning: 'An end-to-end digital presence and growth partner for ambitious businesses.',
   description:
     'Tequorra is an India-based digital solutions company. We handle branding, websites, SEO, social media, advertising and automation for growing businesses in Malaysia and beyond.',
-  email: 'hello@tequorra.com',
+  email: 'hello@tequorra.in',
   calendlyUrl: 'https://calendly.com/muhammedhilmi46/30-minutes-discovery-call',
   linkedin: 'https://www.linkedin.com/company/tequorra',
 } as const;

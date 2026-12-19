@@ -17,9 +17,9 @@ None are required to run or build the site. Set them in the hosting provider, or
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public address of the site, for example `https://tequorra.com`. Used for canonical URLs, the sitemap and social images. Without it, the Vercel production domain is used. |
+| `NEXT_PUBLIC_SITE_URL` | Public address of the site, for example `https://www.tequorra.in`. Used for canonical URLs, the sitemap and social images. Without it, the Vercel production domain is used. |
 | `RESEND_API_KEY` | API key from [Resend](https://resend.com). Lets the contact form send email directly. |
-| `ENQUIRY_FROM_EMAIL` | Sender address on a domain verified in Resend, for example `Tequorra website <website@tequorra.com>`. |
+| `ENQUIRY_FROM_EMAIL` | Sender address on a domain verified in Resend, for example `Tequorra website <website@tequorra.in>`. |
 | `ENQUIRY_TO_EMAIL` | Optional. Where enquiries are delivered. Defaults to the address in `src/lib/site.ts`. |
 
 Pages are prerendered, so redeploy after changing any of these.
