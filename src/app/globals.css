@@ -6,8 +6,10 @@
   /* =========================================================
      Tequorra design system
 
-     Colour   Ink, paper and one marigold. Marigold is a ground or
-              a fill, never text on a light surface.
+     Colour   Ink, paper and one marigold. Marigold opens a page (the
+              hero panel), closes it (the last call to action) and
+              picks out details on ink. Cards, bullets and dividers
+              stay neutral, and it is never text on a light surface.
      Type     Archivo at two widths: expanded for display, normal
               for reading.
      Shape    Square corners. The one curve is the quarter round
@@ -167,7 +169,7 @@
   /* ---------- Type ---------- */
 
   .display {
-    font-size: clamp(2.5rem, 1.35rem + 4.3vw, 5.5rem);
+    font-size: min(0.53rem + 6.86vw, clamp(2.125rem, 1.35rem + 4.3vw, 5.5rem));
     font-stretch: 118%;
     line-height: 1;
     letter-spacing: -0.04em;
@@ -202,6 +204,10 @@
     gap: 1.15em;
     max-width: 38em;
     color: var(--text-soft);
+  }
+
+  .nowrap {
+    white-space: nowrap;
   }
 
   .visually-hidden {
@@ -333,10 +339,9 @@
   /* ---------- Text link with a wedge ---------- */
 
   .link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55em;
-    min-height: 2.75rem;
+    display: inline-block;
+    padding-block: 0.6rem;
+    line-height: 1.5;
     font-weight: 600;
     font-stretch: 106%;
     letter-spacing: -0.01em;
@@ -345,6 +350,10 @@
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
     transition: text-decoration-color var(--fast) var(--ease);
+  }
+
+  .link .wedge {
+    margin-left: 0.55em;
   }
 
   @media (hover: hover) {

@@ -75,10 +75,16 @@ textarea.input {
 }
 
 .options {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 0.5rem;
   margin-top: 0.25rem;
+}
+
+@media (min-width: 40rem) {
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+  }
 }
 
 .option {
@@ -200,6 +206,6 @@ textarea.input {
   gap: 1.5rem;
   padding: clamp(1.75rem, 5vw, 4rem);
   background: var(--marigold);
-  border-bottom-left-radius: clamp(4rem, 12vw, 9rem);
+  border-top-right-radius: clamp(3rem, 12vw, 9rem);
   overflow-wrap: anywhere;
 }

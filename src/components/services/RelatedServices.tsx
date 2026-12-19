@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Glyph from '@/components/brand/Glyph';
+import WithWedge from '@/components/ui/WithWedge';
 import { getService, serviceHref, type Service } from '@/data/services';
 import styles from './RelatedServices.module.css';
 
@@ -22,8 +23,7 @@ export default function RelatedServices({ service }: { service: Service }) {
                   </span>
                   <span className={styles.text}>
                     <span className={styles.name}>
-                      {related.name}
-                      <span className="wedge wedge-right" aria-hidden="true" />
+                      <WithWedge text={related.name} />
                     </span>
                     <span className="soft">{reason}</span>
                   </span>

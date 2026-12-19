@@ -14,8 +14,8 @@ export default function BrandSpecimen() {
           <div>
             <h3>One mark, seven pieces</h3>
             <p className="soft">
-              Our logo divides into seven shapes, one for each service. They become the symbols,
-              crops and diagrams you see across the site.
+              Our logo divides into seven shapes, one for each service. They become the symbols
+              and diagrams you see across the site.
             </p>
           </div>
         </div>

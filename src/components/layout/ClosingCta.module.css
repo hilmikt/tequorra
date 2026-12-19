@@ -4,8 +4,7 @@
 
 .layout {
   display: grid;
-  gap: 2.5rem;
-  padding-top: clamp(4.5rem, 10vw, 8.5rem);
+  padding-block: clamp(4.5rem, 10vw, 8.5rem);
 }
 
 .copy {
@@ -22,9 +21,7 @@
 }
 
 .mark {
-  width: min(17rem, 70%);
-  height: auto;
-  justify-self: end;
+  display: none;
 }
 
 @media (min-width: 64rem) {
@@ -32,6 +29,7 @@
     grid-template-columns: 7fr 5fr;
     gap: clamp(2rem, 6vw, 6rem);
     align-items: end;
+    padding-bottom: 0;
   }
 
   .copy {
@@ -39,7 +37,10 @@
   }
 
   .mark {
+    display: block;
+    justify-self: end;
     width: 100%;
     max-width: 32rem;
+    height: auto;
   }
 }

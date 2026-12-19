@@ -12,7 +12,7 @@ type ClosingCtaProps = {
   service?: ServiceSlug;
 };
 
-/** Closing section on every page. The stem of the mark runs down into the footer. */
+/** Closing section on every page. On wide screens the stem of the mark runs down into the footer. */
 export default function ClosingCta({ heading, body, service }: ClosingCtaProps) {
   return (
     <section className={`on-marigold ${styles.section}`} aria-labelledby="cta-title">

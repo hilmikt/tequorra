@@ -1,8 +1,5 @@
 .figure {
-  display: grid;
-  gap: clamp(1rem, 2.5vw, 2rem);
-  width: 100%;
-  max-width: 34rem;
+  position: relative;
 }
 
 .mark {
@@ -31,9 +28,13 @@
   stroke-width: 4;
 }
 
+/* Names the piece being pointed at, so it only appears where there is room to point. */
 .captions {
-  display: grid;
-  min-height: 3em;
+  display: none;
+  position: absolute;
+  top: calc(100% + 1.5rem);
+  left: 0;
+  right: 0;
   font-weight: 600;
   font-stretch: 108%;
   letter-spacing: -0.015em;
@@ -55,6 +56,12 @@
 .figure:has([data-piece='6']:is(:hover, :focus-visible)) [data-caption='6'],
 .figure:has([data-piece='7']:is(:hover, :focus-visible)) [data-caption='7'] {
   opacity: 1;
+}
+
+@media (min-width: 64rem) {
+  .captions {
+    display: grid;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

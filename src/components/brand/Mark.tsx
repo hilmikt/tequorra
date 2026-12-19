@@ -8,15 +8,13 @@ type MarkProps = {
   lit?: PieceIndex[];
   /** Assemble the mark from its pieces on first paint. */
   assemble?: boolean;
-  /** Overrides the visible region, for cropped compositions. */
-  viewBox?: string;
 };
 
-export default function Mark({ className, lit, assemble = false, viewBox }: MarkProps) {
+export default function Mark({ className, lit, assemble = false }: MarkProps) {
   return (
     <svg
       className={[styles.mark, assemble && styles.assemble, className].filter(Boolean).join(' ')}
-      viewBox={viewBox ?? `0 0 ${MARK_VIEWBOX.width} ${MARK_VIEWBOX.height}`}
+      viewBox={`0 0 ${MARK_VIEWBOX.width} ${MARK_VIEWBOX.height}`}
       aria-hidden="true"
       focusable="false"
     >

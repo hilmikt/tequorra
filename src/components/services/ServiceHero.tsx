@@ -1,21 +1,14 @@
 import Mark from '@/components/brand/Mark';
-import { PIECES } from '@/components/brand/geometry';
 import Breadcrumbs from '@/components/ui/Breadcrumbs';
 import { ButtonLink } from '@/components/ui/Button';
 import type { Service } from '@/data/services';
 import { contactCta } from '@/lib/site';
 import styles from './ServiceHero.module.css';
 
-/** Frames the mark tightly around one piece, so every category opens on a different composition. */
-function cropAround(piece: Service['piece']) {
-  const [x, y, width, height] = PIECES[piece - 1].box;
-  const size = Math.max(width, height) * 1.9;
-  return `${x + width / 2 - size / 2} ${y + height / 2 - size / 2} ${size} ${size}`;
-}
-
+/** Every category opens on the same mark, with its own piece picked out. */
 export default function ServiceHero({ service }: { service: Service }) {
   return (
-    <section className={styles.hero}>
+    <section className={`container ${styles.hero}`}>
       <div className={styles.copy}>
         <Breadcrumbs
           trail={[
@@ -31,8 +24,8 @@ export default function ServiceHero({ service }: { service: Service }) {
           </ButtonLink>
         </div>
       </div>
-      <div className={`on-marigold ${styles.plane}`} aria-hidden="true">
-        <Mark lit={[service.piece]} viewBox={cropAround(service.piece)} assemble />
+      <div className={`on-marigold ${styles.panel}`} aria-hidden="true">
+        <Mark lit={[service.piece]} assemble />
       </div>
     </section>
   );

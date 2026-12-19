@@ -3,28 +3,45 @@
   gap: 2rem;
 }
 
-/* Set as one running statement, with the wedge as the separator. */
+/* A ruled list on phones. Where lines are long enough, one running statement. */
 .list {
-  font-size: clamp(1.75rem, 1rem + 3.2vw, 4rem);
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.375rem, 0.9rem + 2.4vw, 4rem);
   font-weight: 640;
   font-stretch: 116%;
-  letter-spacing: -0.038em;
+  letter-spacing: -0.034em;
   line-height: 1.14;
-  text-wrap: pretty;
 }
 
 .list li {
-  display: inline;
+  padding-block: 0.85rem;
+  border-top: 1px solid var(--line);
 }
 
-.list li:not(:last-child)::after {
-  content: '';
-  display: inline-block;
-  width: 0.5em;
-  height: 0.44em;
-  margin-inline: 0.36em;
-  background: var(--marigold);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+.separator {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .list {
+    border: 0;
+    font-size: clamp(1.75rem, 1rem + 3.2vw, 4rem);
+    text-wrap: pretty;
+  }
+
+  .list li {
+    display: inline;
+    border: 0;
+  }
+
+  .list li:not(:last-child) .separator {
+    display: inline-block;
+    width: 0.42em;
+    height: 0.37em;
+    margin-inline: 0.4em;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
 }
 
 .note {

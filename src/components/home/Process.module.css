@@ -23,15 +23,12 @@
 }
 
 .step:nth-child(3) {
-  --text-soft: #b4baae;
-  background: var(--ink);
-  color: var(--text-on-ink);
+  background: #b9c2b3;
 }
 
 .step:nth-child(4) {
-  background: var(--marigold);
-  border-bottom-left-radius: 5rem;
-  padding-bottom: 2.5rem;
+  background: var(--ink);
+  color: var(--text-on-ink);
 }
 
 .number {
@@ -54,10 +51,6 @@
 .output {
   font-weight: 600;
   line-height: 1.4;
-}
-
-.step:nth-child(4) .output {
-  padding-left: 2.25rem;
 }
 
 .outputLabel {
@@ -86,11 +79,7 @@
   }
 
   .step:nth-child(4) {
-    border-bottom-left-radius: 7rem;
-  }
-
-  .step:nth-child(4) .output {
-    padding-left: 4.5rem;
+    border-top-right-radius: 5rem;
   }
 }
 

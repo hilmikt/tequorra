@@ -31,7 +31,6 @@
 
 .list :global(.wedge) {
   margin-top: 0.48em;
-  color: var(--marigold-deep);
 }
 
 @media (min-width: 64rem) {

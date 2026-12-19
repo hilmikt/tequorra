@@ -6,7 +6,7 @@ import styles from './Hero.module.css';
 
 export default function Hero() {
   return (
-    <section className={styles.hero}>
+    <section className={`container ${styles.hero}`}>
       <div className={styles.copy}>
         <h1 className="display">Brand, website and marketing that work as one.</h1>
         <p className="lead">
@@ -18,7 +18,7 @@ export default function Hero() {
           <TextLink href="/work">Explore our work</TextLink>
         </div>
       </div>
-      <div className={`on-marigold ${styles.plane}`}>
+      <div className={`on-marigold ${styles.panel}`}>
         <HeroMark />
       </div>
     </section>

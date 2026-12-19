@@ -23,7 +23,7 @@
 }
 
 .markFigure {
-  width: min(100%, 20rem);
+  width: clamp(11rem, 52vw, 20rem);
 }
 
 .markCopy {

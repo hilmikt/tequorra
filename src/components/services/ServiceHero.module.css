@@ -1,48 +1,52 @@
 .hero {
   display: grid;
+  gap: 2.5rem;
+  padding-block: 1.5rem clamp(2.5rem, 8vw, 4rem);
 }
 
 .copy {
   display: grid;
   align-content: center;
   gap: clamp(1.25rem, 2vw, 1.875rem);
-  padding: 1.5rem var(--gutter) clamp(2.5rem, 8vw, 4rem);
 }
 
 .copy :global(.display) {
-  font-size: clamp(2.25rem, 1.35rem + 3.5vw, 4.75rem);
+  font-size: min(0.53rem + 6.86vw, clamp(2.125rem, 1.3rem + 3.4vw, 4.75rem));
 }
 
-.plane {
-  position: relative;
-  height: clamp(15rem, 62vw, 24rem);
-  overflow: hidden;
-  border-bottom-left-radius: clamp(6rem, 30vw, 14rem);
+.panel {
+  display: grid;
+  place-items: center;
+  padding: clamp(2rem, 8vw, 4rem) 1.5rem;
+  border-bottom-left-radius: clamp(4rem, 18vw, 8rem);
 }
 
-.plane svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+.panel svg {
+  width: clamp(9rem, 42vw, 18rem);
+}
+
+/* The mark stays solid. The page's own piece turns white, as it does on the home page. */
+.panel svg [data-lit='false'] {
+  fill-opacity: 1;
+}
+
+.panel svg [data-lit='true'] {
+  fill: var(--white);
 }
 
 @media (min-width: 64rem) {
   .hero {
-    grid-template-columns:
-      max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)))
-      minmax(0, 7.4fr) minmax(0, 5fr);
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(2rem, 4vw, 4rem);
     min-height: min(calc(100dvh - var(--header)), 46rem);
+    padding-block: clamp(1.5rem, 2.4vw, 2.25rem);
   }
 
-  .copy {
-    grid-column: 2;
-    padding: 2rem clamp(2rem, 4vw, 4rem) 4rem 0;
+  .panel {
+    border-bottom-left-radius: clamp(8rem, 12vw, 12rem);
   }
 
-  .plane {
-    grid-column: 3;
-    height: auto;
-    border-bottom-left-radius: clamp(10rem, 18vw, 20rem);
+  .panel svg {
+    width: 62%;
   }
 }

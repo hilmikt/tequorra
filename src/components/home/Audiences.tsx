@@ -1,4 +1,5 @@
 import TextLink from '@/components/ui/TextLink';
+import WithWedge from '@/components/ui/WithWedge';
 import { audiences } from '@/data/home';
 import styles from './Audiences.module.css';
 
@@ -11,8 +12,9 @@ export default function Audiences() {
         </h2>
         <ul className={styles.list}>
           {audiences.map((audience) => (
-            // The word joiner keeps the wedge after it from starting a new line.
-            <li key={audience}>{`${audience}\u2060`}</li>
+            <li key={audience}>
+              <WithWedge text={audience} wedgeClassName={styles.separator} />
+            </li>
           ))}
         </ul>
         <div className={styles.note}>

@@ -59,8 +59,8 @@ export default function ServicesPage() {
                   <Link href={serviceHref(service.slug)}>{service.name}</Link>
                 </h2>
                 <p className="lead">{service.hero.lead}</p>
-                <TextLink href={serviceHref(service.slug)}>
-                  Explore<span className="visually-hidden"> {service.name}</span>
+                <TextLink href={serviceHref(service.slug)} context={service.name}>
+                  Explore
                 </TextLink>
               </div>
               <ul className={styles.offerings}>
@@ -88,7 +88,7 @@ export default function ServicesPage() {
                 <ul>
                   {point.services.map((slug) => (
                     <li key={slug}>
-                      <TextLink href={serviceHref(slug)}>{getService(slug)?.name}</TextLink>
+                      <TextLink href={serviceHref(slug)}>{getService(slug)?.name ?? ''}</TextLink>
                     </li>
                   ))}
                 </ul>

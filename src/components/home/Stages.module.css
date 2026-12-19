@@ -34,10 +34,6 @@
   line-height: 1.35;
 }
 
-.handover :global(.wedge) {
-  color: var(--marigold-deep);
-}
-
 .links {
   font-size: 0.9375rem;
   line-height: 1.35;

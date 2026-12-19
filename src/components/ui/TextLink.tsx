@@ -1,15 +1,21 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import WithWedge from './WithWedge';
 
-type TextLinkProps = { href: string; children: ReactNode; className?: string };
+type TextLinkProps = {
+  href: string;
+  children: string;
+  className?: string;
+  /** Extra words for screen readers, for links whose visible text is short. */
+  context?: string;
+};
 
 /** Text link with a wedge. External addresses open in a new tab and say so to screen readers. */
-export default function TextLink({ href, children, className }: TextLinkProps) {
+export default function TextLink({ href, children, className, context }: TextLinkProps) {
   const classes = ['link', className].filter(Boolean).join(' ');
   const content = (
     <>
-      {children}
-      <span className="wedge wedge-right" aria-hidden="true" />
+      <WithWedge text={children} />
+      {context && <span className="visually-hidden"> {context}</span>}
     </>
   );
 

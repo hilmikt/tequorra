@@ -16,13 +16,21 @@
   min-height: 2rem;
 }
 
-.list li + li::before {
+/* The separator belongs to the crumb before it, so a wrapped line never starts with one. */
+.list li:not(:last-child)::after {
   content: '';
   width: 0.45rem;
   height: 0.4rem;
   background: currentColor;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform: rotate(-90deg);
+}
+
+/* On a phone the parent page is enough. The logo above already leads home. */
+@media (max-width: 39.99rem) {
+  .list li:first-child:nth-last-child(n + 3) {
+    display: none;
+  }
 }
 
 .list a {
